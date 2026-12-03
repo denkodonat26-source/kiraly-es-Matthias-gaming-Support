@@ -3,7 +3,7 @@
 <html lang="hu">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FOXKING SUPPORT</title>
 <style>
 * { box-sizing: border-box; }
@@ -12,25 +12,25 @@ body {
   min-height: 100vh;
   display: grid;
   place-items: center;
-  background: radial-gradient(circle at top, #123b70, #050b19 65%);
+  background: radial-gradient(circle at top, #123b70, #050b19 70%);
   color: white;
   font-family: Arial, sans-serif;
   text-align: center;
 }
 .card {
   width: min(90%, 440px);
-  padding: 32px 24px;
+  padding: 35px 24px;
   border: 1px solid #35bfff;
   border-radius: 22px;
   background: #07172f;
-  box-shadow: 0 0 30px #087dcc66;
+  box-shadow: 0 0 30px #087dcc66, inset 0 0 20px #087dcc22;
 }
 h1 { color: #53c8ff; font-size: 38px; margin: 0; }
 h2 { letter-spacing: 5px; margin: 8px 0 24px; }
 p { color: #a8dfff; }
 .amount { font-size: 32px; color: #53c8ff; font-weight: bold; }
 .bar {
-  height: 16px;
+  height: 18px;
   background: #183657;
   border-radius: 20px;
   overflow: hidden;
@@ -39,7 +39,16 @@ p { color: #a8dfff; }
 .progress {
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, #168bff, #53e0ff);
+  border-radius: 20px;
+  background: linear-gradient(90deg, #168bff, #53e0ff, #168bff);
+  background-size: 200% 100%;
+  box-shadow: 0 0 15px #35bfff;
+  animation: glow 2s linear infinite;
+  transition: width 1s ease;
+}
+@keyframes glow {
+  from { background-position: 0% 50%; }
+  to { background-position: 200% 50%; }
 }
 .note { font-size: 13px; margin-top: 25px; }
 </style>
@@ -52,6 +61,7 @@ p { color: #a8dfff; }
   <div class="amount">0 Ft</div>
   <div class="bar"><div class="progress"></div></div>
   <p>Cél: 1 000 Ft</p>
+  <p>0% teljesítve</p>
   <p class="note">💙 Köszönjük, hogy itt vagy!</p>
 </main>
 </body>
