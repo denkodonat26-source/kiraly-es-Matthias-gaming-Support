@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Király és Matthias - Támogatási számláló</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at top, #123b70, #050b19 75%);
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+.card {
+  width: min(90%, 460px);
+  padding: 35px 24px;
+  border: 1px solid #35bfff;
+  border-radius: 22px;
+  background: #07172f;
+  box-shadow: 0 0 30px #087dcc66;
+}
+
+h1 { color: #53c8ff; font-size: 26px; }
+h2 { letter-spacing: 3px; }
+
+.amount {
+  font-size: 38px;
+  color: #53c8ff;
+  font-weight: bold;
+}
+
+.bar {
+  height: 20px;
+  background: #183657;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 20px 0 10px;
+}
+
+.progress {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #168bff, #53e0ff);
+  transition: width 0.8s ease;
+}
+
+p { color: #a8dfff; }
+.note { font-size: 13px; margin-top: 25px; }
+</style>
+</head>
+<body>
+
+<main class="card">
+  <h1>👑 KIRÁLY ÉS MATTHIAS</h1>
+  <h2>GAMING SUPPORT</h2>
+  <p>Aktuális támogatási összeg:</p>
+
+  <div class="amount" id="amount">Betöltés...</div>
+
+  <div class="bar">
+    <div class="progress" id="progress"></div>
+  </div>
+
+  <p id="percent">Adatok betöltése...</p>
+  <p>Cél: 1 000 Ft</p>
+  <p class="note">💙 Köszönjük a támogatást!</p>
+</main>
+
+<script>
+const API = "https://gaming-support-counter.denkodonat26.workers.dev/";
+
+async function loadAmount() {
+  try {
+    const response = await fetch(API, { cache: "no-store" });
+    if (!response.ok) throw new Error("Hiba");
+
+    const data = await response.json();
+    const total = Math.max(0, Math.min(1000, Number(data.total)));
+    const percent = Math.round(total / 1000 * 100);
+
+    document.getElementById("amount").textContent = total + " Ft";
+    document.getElementById("progress").style.width = percent + "%";
+    document.getElementById("percent").textContent =
+      percent + "% teljesítve";
+  } catch (error) {
+    document.getElementById("amount").textContent = "Nem elérhető";
+    document.getElementById("percent").textContent =
+      "A számláló jelenleg nem tölthető be.";
+  }
+}
+
+loadAmount();
+setInterval(loadAmount, 15000);
+</script>
+
+</body>
+</html>
