@@ -1,19 +1,23 @@
 
+
 <!DOCTYPE html>
 <html lang="hu">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Király és Matthias Gaming Support</title>
+
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
   min-height: 100vh;
   display: grid;
   place-items: center;
-  background: radial-gradient(circle at top, #123b70, #050b19 70%);
+  background: radial-gradient(circle at top, #123b70, #050b19 75%);
   color: white;
   font-family: Arial, sans-serif;
   text-align: center;
@@ -28,18 +32,29 @@ body {
   box-shadow: 0 0 30px #087dcc66;
 }
 
-h1 { color: #53c8ff; font-size: 30px; margin: 0; }
-h2 { letter-spacing: 3px; margin: 12px 0 24px; }
-p { color: #a8dfff; }
+h1 {
+  color: #53c8ff;
+  font-size: 27px;
+  margin: 0;
+}
+
+h2 {
+  letter-spacing: 3px;
+  margin: 12px 0 24px;
+}
+
+p {
+  color: #a8dfff;
+}
 
 .amount {
-  font-size: 32px;
+  font-size: 36px;
   color: #53c8ff;
   font-weight: bold;
 }
 
 .bar {
-  height: 18px;
+  height: 20px;
   background: #183657;
   border-radius: 20px;
   overflow: hidden;
@@ -54,22 +69,25 @@ p { color: #a8dfff; }
   background-size: 200% 100%;
   box-shadow: 0 0 15px #35bfff;
   animation: glow 2s linear infinite;
-  transition: width 1s ease;
+  transition: width 0.8s ease;
 }
 
 @keyframes glow {
-  to { background-position: 200% 50%; }
+  to {
+    background-position: 200% 50%;
+  }
 }
 
 input {
-  width: 130px;
+  width: 80%;
   padding: 12px;
   border-radius: 10px;
   border: 1px solid #53c8ff;
-  background: #0b2342;
+  background: #102b4b;
   color: white;
   font-size: 17px;
   text-align: center;
+  margin: 10px;
 }
 
 button {
@@ -83,12 +101,19 @@ button {
   margin: 5px;
 }
 
-button:hover { background: #159eea; }
-.note { font-size: 13px; margin-top: 25px; }
+button:hover {
+  background: #159eea;
+}
+
+.note {
+  font-size: 13px;
+  margin-top: 25px;
+}
 </style>
 </head>
 
 <body>
+
 <main class="card">
   <h1>👑 KIRÁLY ÉS MATTHIAS</h1>
   <h2>GAMING SUPPORT</h2>
@@ -104,10 +129,19 @@ button:hover { background: #159eea; }
   <p id="percent">0% teljesítve</p>
   <p>Cél: 1 000 Ft</p>
 
-  <p>Új támogatási összeg (Ft):</p>
-  <input id="manualAmount" type="number" min="0" max="1000" placeholder="Összeg">
+  <p>Új összeg megadása (Ft):</p>
+
+  <input
+    id="manualAmount"
+    type="number"
+    min="0"
+    max="1000"
+    step="1"
+    placeholder="Összeg"
+  >
 
   <br>
+
   <button onclick="updateAmount()">Frissítés</button>
   <button onclick="resetAmount()">Visszaállítás</button>
 
@@ -129,8 +163,12 @@ function updateAmount() {
   const input = document.getElementById("manualAmount");
   const value = Number(input.value);
 
-  if (input.value === "" || !Number.isInteger(value) ||
-      value < 0 || value > 1000) {
+  if (
+    input.value === "" ||
+    !Number.isInteger(value) ||
+    value < 0 ||
+    value > 1000
+  ) {
     alert("Adj meg egy 0 és 1000 közötti egész összeget!");
     return;
   }
@@ -143,5 +181,6 @@ function resetAmount() {
   updateDisplay(0);
 }
 </script>
+
 </body>
 </html>
