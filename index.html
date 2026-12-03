@@ -7,62 +7,116 @@
 <title>Király és Matthias Gaming Support</title>
 <style>
 * { box-sizing: border-box; }
+
 body {
-  margin: 0; min-height: 100vh; display: grid; place-items: center;
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
   background: radial-gradient(circle at top, #123b70, #050b19 70%);
-  color: white; font-family: Arial, sans-serif; text-align: center;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
 }
+
 .card {
-  width: min(90%, 460px); padding: 35px 24px;
-  border: 1px solid #35bfff; border-radius: 22px;
-  background: #07172f; box-shadow: 0 0 30px #087dcc66;
+  width: min(90%, 460px);
+  padding: 35px 24px;
+  border: 1px solid #35bfff;
+  border-radius: 22px;
+  background: #07172f;
+  box-shadow: 0 0 30px #087dcc66;
 }
+
 h1 { color: #53c8ff; font-size: 30px; margin: 0; }
 h2 { letter-spacing: 3px; margin: 12px 0 24px; }
 p { color: #a8dfff; }
-.amount { font-size: 32px; color: #53c8ff; font-weight: bold; }
-.bar { height: 18px; background: #183657; border-radius: 20px; overflow: hidden; margin: 20px 0 10px; }
+
+.amount {
+  font-size: 32px;
+  color: #53c8ff;
+  font-weight: bold;
+}
+
+.bar {
+  height: 18px;
+  background: #183657;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 20px 0 10px;
+}
+
 .progress {
-  height: 100%; width: 0%; border-radius: 20px;
+  height: 100%;
+  width: 0%;
+  border-radius: 20px;
   background: linear-gradient(90deg, #168bff, #53e0ff, #168bff);
-  background-size: 200% 100%; box-shadow: 0 0 15px #35bfff;
-  animation: glow 2s linear infinite; transition: width 1s ease;
+  background-size: 200% 100%;
+  box-shadow: 0 0 15px #35bfff;
+  animation: glow 2s linear infinite;
+  transition: width 1s ease;
 }
-@keyframes glow { to { background-position: 200% 50%; } }
+
+@keyframes glow {
+  to { background-position: 200% 50%; }
+}
+
+input {
+  width: 130px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #53c8ff;
+  background: #0b2342;
+  color: white;
+  font-size: 17px;
+  text-align: center;
+}
+
 button {
-  background: #087dcc; color: white; border: 1px solid #53c8ff;
-  border-radius: 10px; padding: 12px 20px; font-size: 16px;
-  cursor: pointer; margin: 5px;
+  background: #087dcc;
+  color: white;
+  border: 1px solid #53c8ff;
+  border-radius: 10px;
+  padding: 12px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  margin: 5px;
 }
+
 button:hover { background: #159eea; }
 .note { font-size: 13px; margin-top: 25px; }
-#status { font-size: 12px; }
 </style>
 </head>
+
 <body>
 <main class="card">
   <h1>👑 KIRÁLY ÉS MATTHIAS</h1>
   <h2>GAMING SUPPORT</h2>
+
   <p>Támogasd a csatornánkat!</p>
 
   <div class="amount" id="amount">0 Ft</div>
-  <div class="bar"><div class="progress" id="progress"></div></div>
+
+  <div class="bar">
+    <div class="progress" id="progress"></div>
+  </div>
+
   <p id="percent">0% teljesítve</p>
   <p>Cél: 1 000 Ft</p>
 
-  <button onclick="testAmount(250)">250 Ft teszt</button>
-  <button onclick="testAmount(500)">500 Ft teszt</button>
-  <button onclick="loadWorkerData()">Frissítés</button>
+  <p>Új támogatási összeg (Ft):</p>
+  <input id="manualAmount" type="number" min="0" max="1000" placeholder="Összeg">
 
-  <p id="status">Kapcsolódás...</p>
-  <p class="note">💙 TESZT MÓD – nem valódi pénz!</p>
+  <br>
+  <button onclick="updateAmount()">Frissítés</button>
+  <button onclick="resetAmount()">Visszaállítás</button>
+
+  <p class="note">💙 MANUÁLIS MÓD</p>
 </main>
 
 <script>
-const WORKER_URL =
-  "https://gaming-support-counter.denkodonat26.workers.dev/";
-
-function updateDisplay(value, goal) {
+function updateDisplay(value) {
+  const goal = 1000;
   const percent = Math.min(100, Math.round(value / goal * 100));
 
   document.getElementById("amount").textContent = value + " Ft";
@@ -71,40 +125,23 @@ function updateDisplay(value, goal) {
     percent + "% teljesítve";
 }
 
-async function loadWorkerData() {
-  const status = document.getElementById("status");
-  status.textContent = "Kapcsolódás...";
+function updateAmount() {
+  const input = document.getElementById("manualAmount");
+  const value = Number(input.value);
 
-  try {
-    const response = await fetch(WORKER_URL);
-
-    if (!response.ok) {
-      throw new Error("HTTP " + response.status);
-    }
-
-    const data = await response.json();
-
-    if (typeof data.total !== "number" ||
-        typeof data.goal !== "number" ||
-        data.goal <= 0) {
-      throw new Error("Hibás adatok");
-    }
-
-    updateDisplay(data.total, data.goal);
-    status.textContent = "Sikeres Worker-kapcsolat! 💙";
-
-  } catch (error) {
-    status.textContent = "Kapcsolódási hiba: " + error.message;
+  if (input.value === "" || !Number.isInteger(value) ||
+      value < 0 || value > 1000) {
+    alert("Adj meg egy 0 és 1000 közötti egész összeget!");
+    return;
   }
+
+  updateDisplay(value);
 }
 
-function testAmount(value) {
-  updateDisplay(value, 1000);
-  document.getElementById("status").textContent =
-    "Helyi tesztmód – nem valódi támogatás.";
+function resetAmount() {
+  document.getElementById("manualAmount").value = "";
+  updateDisplay(0);
 }
-
-loadWorkerData();
 </script>
 </body>
 </html>
